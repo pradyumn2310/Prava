@@ -867,12 +867,16 @@ h2 span {
   padding-bottom: 35px;
 }
 
+
 .footer-logo img {
   width: 135px;
-  height: 55px;
+  height: 65px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  filter: none;
+  background: #ffffff;
+  padding: 4px;
 }
+
 
 .footer-main p {
   color: rgba(255,255,255,.55);
