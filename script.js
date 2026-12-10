@@ -1,56 +1,46 @@
 
-const menuToggle = document.getElementById("menuToggle");
-const primaryNav = document.getElementById("primaryNav");
+// =====================================
+// PRAVA DIGITAL — WEBSITE INTERACTIONS
+// =====================================
 
 // Mobile navigation
-if (menuToggle && primaryNav) {
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
+if (menuToggle && navLinks) {
   menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
 
-    const isOpen = primaryNav.classList.toggle("open");
-
-    menuToggle.setAttribute(
-      "aria-expanded",
-      String(isOpen)
-    );
-
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
     menuToggle.setAttribute(
       "aria-label",
-      isOpen
-        ? "Close navigation menu"
-        : "Open navigation menu"
+      isOpen ? "Close navigation" : "Open navigation"
     );
-
   });
 
-
-  // Close menu after clicking a navigation link
-  primaryNav.querySelectorAll("a").forEach((link) => {
-
+  navLinks.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
-
-      primaryNav.classList.remove("open");
-
-      menuToggle.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-
-      menuToggle.setAttribute(
-        "aria-label",
-        "Open navigation menu"
-      );
-
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
     });
-
   });
 
+  document.addEventListener("click", (event) => {
+    if (
+      !navLinks.contains(event.target) &&
+      !menuToggle.contains(event.target)
+    ) {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+  });
 }
 
+// Automatically update footer year
+const currentYear = document.getElementById("currentYear");
 
-// Automatically update copyright year
-const yearElement = document.getElementById("currentYear");
-
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
 }
