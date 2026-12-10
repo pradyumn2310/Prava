@@ -1,17 +1,56 @@
 
 const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+const primaryNav = document.getElementById("primaryNav");
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+// Mobile navigation
+if (menuToggle && primaryNav) {
 
-document.querySelectorAll("#navLinks a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.addEventListener("click", () => {
+
+    const isOpen = primaryNav.classList.toggle("open");
+
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
+
+    menuToggle.setAttribute(
+      "aria-label",
+      isOpen
+        ? "Close navigation menu"
+        : "Open navigation menu"
+    );
+
   });
-});
 
-document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Close menu after clicking a navigation link
+  primaryNav.querySelectorAll("a").forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+      primaryNav.classList.remove("open");
+
+      menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+      menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation menu"
+      );
+
+    });
+
+  });
+
+}
+
+
+// Automatically update copyright year
+const yearElement = document.getElementById("currentYear");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
